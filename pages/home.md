@@ -15,7 +15,3 @@ permalink: /
   </div>
   {% include arm.html %}
 </section>
-
-<div class="width">
-  <p class="bridge">We pursue this goal through connected work on <strong>understanding a changing world</strong>, <strong>acting reliably and responsively</strong>, and <strong>learning from experience</strong>.</p>
-</div>

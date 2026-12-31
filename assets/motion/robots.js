@@ -138,8 +138,8 @@ async function select(entry) {
 
 entries.forEach(entry => entry.addEventListener('click', () => {
   select(entry);
-  // Keep the complete model in view when visitors select a row near the footer.
-  figure.scrollIntoView({ block:'nearest' });
+  // On phones the inventory sits below the viewer. Side-by-side lists stay put.
+  if (matchMedia('(max-width: 780px)').matches) figure.scrollIntoView({ block:'nearest' });
 }));
 figure.querySelectorAll('[data-step]').forEach(button => button.addEventListener('click', () => {
   const index = entries.indexOf(selected) + Number(button.dataset.step);

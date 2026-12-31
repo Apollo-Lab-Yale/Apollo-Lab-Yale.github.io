@@ -4,7 +4,6 @@
   <body class="study navy {% if page.layout == 'home' %}xarm{% else %}inside{% endif %}">
     {% if site.welcome_intro %}
       {% if page.url == '/' %}
-        {% include film_colors.html %}
         {% include welcome_intro.html %}
       {% else %}
         <script>try { sessionStorage.setItem('apollo-welcome-seen', '1') } catch (_) {}</script>
