@@ -13,7 +13,7 @@
 # You can attach images or videos. Multiple items create an auto-gallery.
 #   - type: "image", "video", or "study"
 #   - A study pairs a silent .mp4 loop with a same-name .jpg poster and alt text.
-#     Optional original: path to a source figure available from the enlarged view.
+#     Optional original: path to the archived source figure for reference.
 #   - src: Path (e.g., /assets/theme/images/research/img.png) or URL.
 #
 #   FOR GALLERIES (Mix and Match):

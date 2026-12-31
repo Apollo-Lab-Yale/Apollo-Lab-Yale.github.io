@@ -68,67 +68,6 @@ reduced.addEventListener('change', () => {
   for (const el of document.querySelectorAll('[data-moving]')) panels.get(el)?.slide.finish();
 });
 
-const viewer = document.getElementById('source-figure');
-if (viewer) {
-  const img = viewer.querySelector('img');
-  const film = viewer.querySelector('video');
-  const swap = viewer.querySelector('[data-switch]');
-  let figure;
-  swap.addEventListener('click', () => {
-    const showFilm = film.hidden;
-    swap.textContent = showFilm ? 'Original figure' : 'Animation';
-    film.hidden = !showFilm;
-    img.hidden = showFilm;
-    if (showFilm) {
-      film.play().catch(() => {});
-    } else {
-      film.pause();
-      img.src = figure;
-    }
-    if (!reduced.matches) (showFilm ? film : img).animate?.([{ opacity: .35 }, { opacity: 1 }], 240);
-  });
-  for (const plate of document.querySelectorAll('.plate')) {
-    plate.addEventListener('click', () => {
-      const { name, movie, original } = plate.dataset;
-      viewer.querySelector('h3').textContent = name;
-      figure = original;
-      swap.hidden = !(movie && original);
-      swap.textContent = 'Original figure';
-      img.alt = name;
-      img.hidden = !!movie;
-      film.hidden = !movie;
-      if (movie) {
-        film.setAttribute('aria-label', name);
-        film.poster = plate.querySelector('video').poster;
-        film.src = movie;
-      } else {
-        img.src = original;
-      }
-      viewer.showModal();
-      refresh();
-      if (movie) film.play().catch(() => {});
-    });
-  }
-  function dismiss(event) {
-    event.preventDefault();
-    if (viewer.classList.contains('leaving')) return;
-    if (reduced.matches || !viewer.animate) return viewer.close();
-    viewer.classList.add('leaving');
-    viewer.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(8px) scale(.988)' }],
-      { duration: 200, easing: 'ease-in' }).onfinish = () => viewer.close();
-  }
-  viewer.addEventListener('cancel', dismiss);
-  viewer.addEventListener('submit', dismiss);
-  viewer.addEventListener('click', event => { if (event.target === viewer) dismiss(event); });
-  viewer.addEventListener('close', () => {
-    viewer.classList.remove('leaving');
-    img.removeAttribute('src');
-    film.pause();
-    film.removeAttribute('src');
-    film.load();
-  });
-}
-
 // Playback follows what's actually on screen, including expanded research and news.
 const inView = new Set();
 const updates = new Map();
@@ -144,15 +83,14 @@ const observer = new IntersectionObserver(entries => {
   }
 }, {threshold: 0.1});
 function visible(element) {
-  return inView.has(element) && !document.hidden && !viewer?.open &&
+  return inView.has(element) && !document.hidden &&
     !element.closest('[hidden], details:not([open])');
 }
 function refresh() { for (const update of updates.values()) update(); }
 document.addEventListener('visibilitychange', refresh);
 document.addEventListener('toggle', refresh, true);
 reduced.addEventListener('change', refresh);
-viewer?.addEventListener('close', refresh);
-for (const video of document.querySelectorAll('main video:not(dialog video)')) {
+for (const video of document.querySelectorAll('main video')) {
   observe(video, () => {
     if (visible(video) && !reduced.matches) {
       if (video.paused) video.play().catch(() => {});
