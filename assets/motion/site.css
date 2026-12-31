@@ -125,6 +125,19 @@ footer{border-top:1px solid var(--ink);padding:2em 0 3em;display:grid;grid-templ
 footer nav{justify-content:end}
 footer nav a{font-size:inherit}
 @media(min-width:1081px){
+ /* Let the space below the masthead limit both halves of the introduction.
+    Keep the content in normal flow when zoom or a short window needs more room. */
+ .study .lead{
+   --intro-space:max(410px,100svh - clamp(80px,7.1vw,124px));
+   padding-block:min(5.6vw,var(--intro-space)*.11,92px) min(5.2vw,var(--intro-space)*.095,84px)
+ }
+ .lead .university{margin-bottom:clamp(18px,var(--intro-space)*.043,38px)}
+ .lead h1{font-size:min(5.45vw,var(--intro-space)*.105,88px)}
+ .lead .first{
+   font-size:clamp(16px,min(1.32vw,var(--intro-space)*.026),21px);
+   margin-top:clamp(16px,var(--intro-space)*.032,28px)
+ }
+ .lead .machine{width:min(98%,var(--intro-space)*.81,690px);justify-self:center}
  .inquiries{margin-top:clamp(40px,3.2vw,54px)}
  .agenda-question-link h3{font-size:clamp(25px,2.2vw,32px)}
 }
