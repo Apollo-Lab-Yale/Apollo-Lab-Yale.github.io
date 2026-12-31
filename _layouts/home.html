@@ -1,116 +1,48 @@
 ---
 layout: base
-description: Template for homepage.
-remark: See also page.layout == 'home' in head.html and header.html.
 ---
-
-{% if site.tweets_on_home and site.social.twitter %}
-  {% assign two_col = true %}
-{% endif %}
-
-<div class="row">
-  <div class="{% if two_col %}col{% else %}col-md-10 col-lg-8 mx-auto{% endif %}">
-    <div class="row">
-      <div class="col">
-
-        {{ content }}
-
-      </div>
-
-      {% if two_col %}
-        <div class="col-lg-4">
-          <a class="twitter-timeline" data-height="500" data-link-color="{{ site.colors.links }}" href="https://twitter.com/{{ site.social.twitter }}?ref_src=twsrc%5Etfw">
-            Tweets by {{ site.social.twitter }}
-          </a>
-          <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
-        </div>
-      {% endif %}
-    </div>
-    
-    {% if site.data.news.size > 0 %}
-      <h3 class="mt-5 mb-4 font-weight-bold" style="letter-spacing: -0.02em; padding-bottom: 0.5rem; border-bottom: 2px solid #e2e8f0; color: #1e293b;">
-        <i class="fas fa-rss text-primary mr-2" style="font-size: 0.85em;"></i> Recent News
-      </h3>
-      <div class="news-timeline mt-4 pb-4">
-        {% for post in site.data.news limit:site.posts_on_home %}
-          {% assign entry_type = post.type | default: "announcement" | downcase %}
-          {% assign display_type = post.type | default: "Announcement" | capitalize %}
-          {% assign icon = "fas fa-newspaper" %}
-          
-          {% assign lower_title = post.title | downcase %}
-          {% if entry_type == "paper" or entry_type == "publication" or lower_title contains 'paper' or lower_title contains 'journal' or lower_title contains 'conference' %}
-            {% assign icon = "fas fa-file-alt" %}
-            {% assign display_type = "Publication" %}
-          {% elsif entry_type == "award" or entry_type == "prize" or lower_title contains 'award' or lower_title contains 'won' or lower_title contains 'fellowship' %}
-            {% assign icon = "fas fa-trophy" %}
-            {% assign display_type = "Award" %}
-          {% elsif entry_type == "grant" or entry_type == "funding" %}
-            {% assign icon = "fas fa-money-bill-wave" %}
-          {% elsif entry_type == "conference" %}
-            {% assign icon = "fas fa-users" %}
-          {% elsif entry_type == "talk" or entry_type == "presentation" or lower_title contains 'talk' or lower_title contains 'keynote' or lower_title contains 'presentation' %}
-            {% assign icon = "fas fa-microphone" %}
-            {% assign display_type = "Presentation" %}
-          {% elsif entry_type == "media" or entry_type == "press" %}
-            {% assign icon = "fas fa-bullhorn" %}
-          {% elsif entry_type == "outreach" or entry_type == "workshop" or lower_title contains 'outreach' or lower_title contains 'workshop' or lower_title contains 'pathways' %}
-            {% assign icon = "fas fa-graduation-cap" %}
-            {% assign display_type = "Outreach" %}
-          {% endif %}
-
-          <div class="card mb-4 news-card shadow-sm" style="border-left: 5px solid var(--apollo-primary) !important; border-radius: 12px !important; transition: transform 0.2s;">
-            <div class="card-body p-4">
-              <div class="d-flex align-items-center mb-3">
-                <div class="icon-circle text-white d-flex justify-content-center align-items-center" style="background-color: var(--apollo-primary); width: 45px; height: 45px; border-radius: 50%; min-width: 45px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-                  <i class="{{ icon }} fa-lg" style="font-size: 1.15em;"></i>
-                </div>
-                <div class="ms-3 mb-0 pb-0" style="margin-left: 1rem !important;">
-                  <h5 class="card-title mb-1 pb-0" style="margin-bottom: 0 !important; font-weight: 700; font-size: 1.15rem; line-height: 1.3;">
-                    {{ post.title }}
-                  </h5>
-                  <div class="d-flex align-items-center mt-2">
-                    <span class="badge bg-secondary text-white" style="font-size:0.85em; margin-right: 1.25rem !important;">{{ display_type }}</span>
-                    <h6 class="card-subtitle text-muted mb-0" style="font-size: 0.9rem; font-weight: 500;">
-                      {{ post.date | date: '%B %-d, %Y' }}
-                    </h6>
-                  </div>
-                </div>
-              </div>
-              
-              <div class="card-text mt-3" style="font-size: 1.05rem; line-height: 1.6; color: #1a1a1a !important;">
-                <div id="full-{{ forloop.index }}" class="d-none mt-2">
-                  {% include news_media_gallery.html forloop_index=forloop.index post_id_prefix="home-news" %}
-                  {{ post.content | markdownify | replace: '<img', '<img class="img-fluid rounded shadow-sm my-3" style="max-height:400px; display:block;"' }}
-                </div>
-                
-                <button class="btn btn-sm btn-outline-primary rounded-pill mt-2 px-3 fw-bold" id="toggle-{{ forloop.index }}" onclick="toggleNews({{ forloop.index }})">
-                  Read Full Story <i class="fas fa-chevron-down ml-1"></i>
-                </button>
-              </div>
-            </div>
-          </div>
+{{ content }}
+<div class="width">
+  {% include research_questions.html %}
+  <section id="research-in-action" class="projects section" aria-label="Research in action">
+    <h2 class="smallcap">Research in action</h2>
+    <div class="slider gallery" data-auto>
+      {% assign started = false %}
+      {% assign lead = site.data.research | where: "title", page.gallery_lead %}
+      {% assign gallery = lead | concat: site.data.research | uniq %}
+      {% for thread in gallery %}
+        {% assign slug = thread.title | slugify %}
+        {% assign project_url = '/research/#' | append: slug | relative_url %}
+        {% for item in thread.media %}
+          <figure class="slide"{% if started %} hidden{% endif %}>
+            <figcaption>
+              <span class="eyeline">Project</span>
+              <h3><a href="{{ project_url }}">{{ thread.title | escape }}</a></h3>
+              <a class="text-link" href="{{ project_url }}">Explore this work →</a>
+            </figcaption>
+            {% include plate.html item=item title=thread.title %}
+          </figure>
+          {% assign started = true %}
         {% endfor %}
+      {% endfor %}
+    </div>
+  </section>
+  {% include viewer.html %}
+  <section class="lab section" aria-label="Lab Space">
+    <h2 class="smallcap">Lab Space</h2>
+    <div class="film">
+      <video src="{{ '/assets/theme/videos/IMG_4092.mp4' | relative_url }}" loop muted playsinline controls preload="metadata" aria-label="Lab Space"></video>
+    </div>
+  </section>
+  {% if site.posts_on_home > 0 and site.data.news.size > 0 %}
+    <section class="chronicle section" aria-label="Recent News">
+      <h2 class="smallcap">Recent News</h2>
+      <div>
+        {% for post in site.data.news limit:site.posts_on_home %}
+          {% include story.html %}
+        {% endfor %}
+        <a class="timeline text-link" href="{{ '/news/' | relative_url }}">View Advanced Timeline →</a>
       </div>
-      
-      <div class="text-center mt-2 mb-5">
-        <a href="{{ '/news/' | relative_url }}" class="btn btn-primary rounded-pill px-4 py-2 font-weight-bold shadow-sm">View Advanced Timeline</a>
-      </div>
-
-      <script>
-      function toggleNews(id) {
-        const full = document.getElementById('full-' + id);
-        const btn = document.getElementById('toggle-' + id);
-        if (full.classList.contains('d-none')) {
-          full.classList.remove('d-none');
-          btn.innerHTML = 'Close Story <i class="fas fa-chevron-up ml-1"></i>';
-          btn.classList.replace('btn-outline-primary', 'btn-light');
-          window.dispatchEvent(new Event('resize'));
-        } else {
-          full.classList.add('d-none');
-          btn.innerHTML = 'Read Full Story <i class="fas fa-chevron-down ml-1"></i>';
-          btn.classList.replace('btn-light', 'btn-outline-primary');
-        }
-      }
-      </script>
-    {% endif %}
+    </section>
+  {% endif %}
 </div>

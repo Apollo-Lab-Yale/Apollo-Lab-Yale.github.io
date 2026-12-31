@@ -1,0 +1,32 @@
+---
+layout: base
+---
+{% assign years = '' | split: ',' %}
+{% assign types = '' | split: ',' %}
+{% for post in site.data.news %}
+  {% assign year = post.date | date: '%Y' %}
+  {% assign category = post.type | default: 'Announcement' | capitalize %}
+  {% assign years = years | push: year %}
+  {% assign types = types | push: category %}
+{% endfor %}
+{% assign years = years | uniq | sort | reverse %}
+{% assign types = types | uniq | sort %}
+<div class="width archive dispatch">
+  <header class="page-heading">
+    <h1>{{ page.title }}</h1>
+    <output form="filters" aria-live="polite">{{ site.data.news.size }} stories</output>
+  </header>
+  <form id="filters" role="search" aria-label="Filter news">
+    {% include select.html label="Year" key="year" options=years all="All Years" %}
+    {% include select.html label="Category" key="type" options=types all="All Categories" %}
+    <label><span class="smallcap">Text Search</span>
+      <input type="search" autocomplete="off" id="filter-search" name="search" placeholder="Type here...">
+    </label>
+    <button type="reset">Reset</button>
+  </form>
+  <div id="news-container">
+    {% for post in site.data.news %}
+      {% include story.html %}
+    {% endfor %}
+  </div>
+</div>

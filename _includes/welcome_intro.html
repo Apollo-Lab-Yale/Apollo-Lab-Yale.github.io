@@ -53,7 +53,7 @@
     seen = sessionStorage.getItem(key) === '1';
     sessionStorage.setItem(key, '1');
   } catch (_) { seen = true; }
-  if (seen || motion.matches || !dialog.showModal || !video.canPlayType('video/mp4; codecs="avc1.64002a"')) {
+  if ((seen && location.search !== '?replay') || motion.matches || !dialog.showModal || !video.canPlayType('video/mp4; codecs="avc1.64002a"')) {
     dialog.remove();
     return;
   }

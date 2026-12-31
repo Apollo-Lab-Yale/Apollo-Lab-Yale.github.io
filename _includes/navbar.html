@@ -1,65 +1,27 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light d-print-none" id="main-nav">
-  <div class="container">
-    <a class="navbar-brand d-flex align-items-center" href="{{'/' | relative_url }}">
-      {% if site.logo %}
-        <img class="me-3" src="{{ site.logo | relative_url }}" alt="{{ site.title }}">
-      {% endif %}
-      <!-- {{ site.title }} --> <!-- Disable site title on top left -->
-    </a>
-    {% if page.navigation and site.data[page.navigation] %}
-      {% assign navigation = site.data[page.navigation] %}
-    {% elsif site.data.navigation %}
-      {% assign navigation = site.data.navigation %}
-    {% endif %}
-    {% if navigation %}
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu">
-        Menu <i class="fas fa-bars"></i>
-      </button>
-      <div class="collapse navbar-collapse" id="navbar-menu">
-        <ul class="navbar-nav ms-auto">
-          {% for item in navigation %}
-            {% if item.menu %}
-              <li class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                  {{ item.text }}
-                </a>
-                <div class="dropdown-menu dropdown-menu-end">
-                  {% for subitem in item.menu %}
-                    {% if subitem.href %}
-                      {% if subitem.text contains '' %}
-                        {% assign subitem_text = subitem.text %}
-                      {% else %}
-                        {% assign subitem_text = site.pages | where: 'url', subitem.href | map: 'title' | first %}
-                      {% endif %}
-                      <a class="dropdown-item{% if subitem.href == page.url %} active{% endif %}" href="{{ subitem.href | relative_url }}"{% if subitem.new_window %} target="_blank"{% endif %}>{{ subitem_text }}</a>
-                    {% elsif subitem.text contains '---' %}
-                      <div class="dropdown-divider"></div>
-                    {% else %}
-                      <h6 class="dropdown-header">{{ subitem.text }}</h6>
-                    {% endif %}
-                  {% endfor %}
-                </div>
-              </li>
-            {% else %}
-              <li class="navbar-item">
-                {% if item.text contains '' %}
-                  {% assign item_text = item.text %}
-                {% else %}
-                  {% assign item_text = site.pages | where: 'url', item.href | map: 'title' | first %}
-                {% endif %}
-                <!-- if item.under_construction is true, display a small text of under construction -->
-                {% if item.under_construction %}
-                  <a class="nav-link{% if item.href == page.url %} active{% endif %}" href="{{ item.href | relative_url }}"{% if item.new_window %} target="_blank"{% endif %}>
-                    {{ item_text }} <span style="font-size: 0.6em; color: #6c757d;">(Under Construction)</span>
-                  </a>
-                {% else %}
-                  <a class="nav-link{% if item.href == page.url %} active{% endif %}" href="{{ item.href | relative_url }}"{% if item.new_window %} target="_blank"{% endif %}>{{ item_text }}</a>
-                {% endif %}
-              </li>
-            {% endif %}
+<header class="mast width">
+  {% assign lockup = site.logo %}
+  {% if site.logo == '/assets/theme/images/apollo-lab-logo.png' %}
+    {% assign lockup = '/assets/motion/art/wordmark.png' %}
+  {% endif %}
+  <a href="{{ '/' | relative_url }}" class="navbar-brand{% if lockup != site.logo %} yale{% endif %}">
+    <img src="{{ lockup | relative_url }}" alt="{{ site.title | escape }}" width="1110" height="115">
+  </a>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="main-pages">Menu</button>
+  {% assign links = page.navigation | default: "navigation" %}
+  <nav id="main-pages" aria-label="Main">
+    {% for link in site.data[links] %}
+      {% if link.menu %}
+        <details class="submenu">
+          <summary>{{ link.text }}</summary>
+          {% for child in link.menu %}
+            {% if child.href == true %}<span>{{ child.text }}</span>
+            {% elsif child.href %}<a href="{{ child.href | relative_url }}">{{ child.text }}</a>{% endif %}
           {% endfor %}
-        </ul>
-      </div>
-    {% endif %}
-  </div>
-</nav>
+        </details>
+      {% elsif link.href == true %}<span>{{ link.text }}</span>
+      {% else %}
+        <a href="{{ link.href | relative_url }}"{% if page.url == link.href %} aria-current="page"{% endif %}{% if link.new_window %} target="_blank" rel="noopener"{% endif %}>{{ link.text }}</a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+</header>

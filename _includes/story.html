@@ -1,0 +1,31 @@
+{% assign category = post.type | default: 'Announcement' | capitalize %}
+{% assign body = post.content | strip %}
+{% if body == empty and post.media == nil %}
+<article class="stub" data-entry data-year="{{ post.date | date: '%Y' }}" data-type="{{ category | downcase | escape }}"><span class="by">{{ post.date | date: '%B %-d, %Y' }}<span>{{ category }}</span></span><h2 class="story-title">{{ post.title | escape }}</h2></article>
+{% else %}
+<details class="story" data-entry data-year="{{ post.date | date: '%Y' }}" data-type="{{ category | downcase | escape }}">
+  <summary>
+    <span class="by"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%B %-d, %Y' }}</time><span>{{ category }}</span></span>
+    <span class="story-title">{{ post.title | escape }}</span>
+    {% if page.url == "/news/" and post.media.size > 0 %}
+      {% assign cover = post.media.first.src | default: post.media.first %}
+      {% unless cover contains ".mp4" or cover contains ".webm" or cover contains ".mov" %}
+        {% assign name = cover | split: '/' | last %}
+        {% assign thumb = '/assets/motion/art/previews/' | append: name %}
+        {% assign available = site.static_files | where: 'path', thumb | first %}
+        <img class="story-photo" loading="lazy" src="{{ available.path | default: cover | relative_url }}" alt="">
+      {% endunless %}
+    {% endif %}
+    {% if post.content or post.media %}
+      <span class="text-link"><span class="read">Read Full Story</span><span class="close">Close Story</span></span>
+    {% endif %}
+  </summary>
+  <div class="story-body">
+    {% include news_media_gallery.html %}
+    {{ post.content | markdownify }}
+    {% if page.url == '/news/' and post.tags.size > 0 %}
+      <p class="keywords">{{ post.tags | join: ' · ' }}</p>
+    {% endif %}
+  </div>
+</details>
+{% endif %}

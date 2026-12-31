@@ -1,0 +1,13 @@
+{% if include.item.type == "video" %}
+  <video src="{{ include.item.src | relative_url }}" aria-label="{{ include.title | escape }}" muted loop playsinline controls preload="none"></video>
+{% elsif include.item.type == "study" %}
+  <button class="plate study-film" type="button" data-movie="{{ include.item.src | relative_url }}"
+    {% if include.item.original %}data-original="{{ include.item.original | relative_url }}"{% endif %}
+    data-name="{{ include.title | escape }}" aria-label="Enlarge animation. {{ include.item.alt | escape }}" aria-haspopup="dialog">
+    <video width="1280" height="736" loop muted playsinline preload="none" aria-hidden="true" poster="{{ include.item.src | replace: '.mp4', '.jpg' | relative_url }}" src="{{ include.item.src | relative_url }}"></video>
+  </button>
+{% else %}
+  <button class="plate" type="button" data-original="{{ include.item.src | relative_url }}" data-name="{{ include.title | escape }}" aria-label="Open original figure for {{ include.title | escape }}" aria-haspopup="dialog">
+    {% include plate_art.html src=include.item.src title=include.title %}
+  </button>
+{% endif %}

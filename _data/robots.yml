@@ -1,0 +1,32 @@
+# One gallery selection per working setup. Mounted arms count separately.
+- id: xarm7
+  name: UFactory xArm 7
+  kind: Robotic arm
+  quantity: 5
+- id: lite6
+  name: UFactory Lite 6
+  kind: Robotic arm
+  quantity: 2
+- id: b1-z1
+  name: Unitree B1
+  kind: Quadruped
+  quantity: 1
+  mount:
+    name: Unitree Z1 Pro
+    quantity: 1
+- id: go2-d1
+  name: Unitree Go2 Edu-U1
+  kind: Quadruped
+  quantity: 2
+  mount:
+    name: Unitree D1
+    quantity: 2
+- id: as2
+  name: Unitree As2
+  kind: Quadruped
+  quantity: 1
+- id: r1-a7-d
+  name: Unitree R1-A7-D
+  kind: Wheeled dual-arm robot
+  tooling: Dex3-1 tactile dexterous hands and RGB cameras
+  quantity: 1

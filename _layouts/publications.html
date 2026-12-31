@@ -1,0 +1,38 @@
+---
+layout: base
+---
+{% assign years = site.data.publications | group_by: 'year' | sort: 'name' | reverse %}
+{% assign year_options = years | map: 'name' %}
+{% assign types = site.data.publications | map: 'type' | compact | uniq | sort %}
+{% assign venues = site.data.publications | map: 'venue' | compact | uniq | sort %}
+{% assign threads = site.data.research | map: 'title' | sort %}
+<div class="width archive bibliography">
+  <header class="page-heading">
+    <h1>{{ page.title }}</h1>
+  </header>
+  <form id="filters" role="search" aria-label="Filter publications">
+    {% include select.html label="Year" key="year" options=year_options %}
+    {% include select.html label="Type" key="type" options=types %}
+    {% include select.html label="Venue" key="venue" options=venues %}
+    {% include select.html label="Project Area" key="thread" options=threads all="All Project Areas" %}
+    <label><span class="smallcap">Search Authors</span>
+      <input type="search" autocomplete="off" id="filter-author" name="author" list="author-list" placeholder="Start typing an author's name...">
+    </label>
+    <datalist id="author-list"></datalist>
+    <button type="reset">Reset</button>
+  </form>
+  <div id="publications-container">
+    <output form="filters" aria-live="polite" hidden></output>
+    {% for group in years %}
+      {% assign papers = group.items | sort_natural: 'title' %}
+      <section class="annual" data-group>
+        <h2>{{ group.name }}</h2>
+        <div>
+          {% for publication in papers %}
+            {% include paper.html %}
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+</div>

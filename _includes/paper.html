@@ -1,0 +1,26 @@
+{% assign slug = publication.title | slugify %}
+<article class="paper" id="{{ slug }}" data-entry data-year="{{ publication.year }}"
+         data-type="{{ publication.type | downcase | escape }}" data-venue="{{ publication.venue | downcase | escape }}"
+         data-thread="{{ publication.threads | join: '|' | downcase | escape }}"
+         data-authors="{{ publication.authors | escape }}">
+  <div>
+    <p class="citation">{{ publication.type }}{% if publication.venue and publication.type %}: {% endif %}{{ publication.venue | escape }}</p>
+    <h3><a href="#{{ slug }}" title="Direct link to this paper">{{ publication.title | escape }}</a></h3>
+    <p class="authors">{{ publication.authors | escape }}</p>
+    {% if publication.keywords %}<p class="keywords">{{ publication.keywords | escape }}</p>{% endif %}
+    <div class="links">
+      {% if publication.link %}<a href="{{ publication.link | escape }}" target="_blank" rel="noopener">PDF</a>{% endif %}
+      {% if publication.website %}<a href="{{ publication.website | escape }}" target="_blank" rel="noopener">Website</a>{% endif %}
+      {% if publication.code %}<a href="{{ publication.code | escape }}" target="_blank" rel="noopener">Code</a>{% endif %}
+      {% if publication.crates %}<a href="{{ publication.crates | escape }}" target="_blank" rel="noopener">crates.io</a>{% endif %}
+      {% for extra in publication.extra_links %}<a href="{{ extra.url | escape }}" target="_blank" rel="noopener">{{ extra.name }}</a>{% endfor %}
+      <button type="button" data-copy aria-live="polite">Copy Link</button>
+    </div>
+  </div>
+  {% if publication.video %}
+    <details class="screening">
+      <summary>Video</summary>
+      <iframe loading="lazy" title="{{ publication.title | escape }}" src="{{ publication.video | escape }}" allowfullscreen></iframe>
+    </details>
+  {% endif %}
+</article>

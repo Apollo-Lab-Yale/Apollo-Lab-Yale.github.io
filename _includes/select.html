@@ -1,0 +1,9 @@
+<label>
+  <span class="smallcap">{{ include.label }}</span>
+  <select id="filter-{{ include.key }}" name="{{ include.key }}">
+    <option value="">{{ include.all | default: "All" }}</option>
+    {% for option in include.options %}
+      <option value="{{ option | downcase | strip | escape }}">{{ option | escape }}</option>
+    {% endfor %}
+  </select>
+</label>

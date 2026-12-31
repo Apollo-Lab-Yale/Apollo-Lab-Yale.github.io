@@ -1,82 +1,34 @@
-# Apollo Lab Website
+# Apollo Lab at Yale
 
-This website is a modern, data-driven platform for the APOLLO Lab at Yale, built using Jekyll and refined with the "Elite" Apollo Design System.
+The lab website is a Jekyll site. Run `bundle install`, then `bundle exec jekyll serve` and open [the local site](http://127.0.0.1:4000/). Use `bundle exec jekyll build` to check the generated files. GitHub Pages builds the site using the contents of this repository. No rendering tools are needed to publish it.
 
-## Table of Contents
-- [Setup for Local Development](#setup-for-local-development)
-- [Project Structure](#project-structure)
-- [Adding & Managing Content](#adding--managing-content)
-    - [News Feed](#news-feed)
-    - [Research Threads](#research-threads)
-    - [Lab Members](#lab-members)
-    - [Publications](#publications)
-- [Design Aesthetics](#design-aesthetics)
+## Updating content
 
-## Setup for Local Development
-1. Install Jekyll following the [official quickstart guide](https://jekyllrb.com/docs/).
-    - Preferably, install Ruby+Devkit 2.7.8 and RubyGems 3.4.20
-2. Clone this repository to your computer
-    ```
-    git clone https://github.com/Apollo-Lab-Yale/Apollo-Lab-Yale.github.io.git
-    ```
-3. Navigate to the cloned repository
-    ```
-    cd Apollo-Lab-Yale.github.io
-    ```
-4. Install bundle executables
-    ```
-    bundle install
-    ```
-5. Run the website locally
-    ```
-    bundle exec jekyll serve
-    ```
+- [Research](./_data/research.yml) contains project titles, descriptions, media and selected papers. The [agenda](./_data/research_agenda.yml) groups projects by title. For each project, a list of media items with `type` and `src` supplies both the homepage gallery and the research detail. The project URL uses its title slug.
+- [Robots](./_data/robots.yml) contains one record per selectable setup. Set `quantity` to the number of platforms and use `mount.quantity` for the total number of mounted arms of that type. The page sums both and lists the arm on the same row as its carrier. Each ID selects a matching GLB and WebP in [the robot artwork directory](./assets/motion/art/robots/).
+- [Team](./_data/team.yml) uses role separators and sorts names within each section. Alumni use the text-only layout even when a source photo exists. Current members use their portraits when available. Each entry in `threads` must match a research title.
+- [Publications](./_data/publications.yml) uses the paper title for permalinks and selected-publication matches. Populate `threads` for the project filter. The year, venue, type and author filters are generated from the papers.
+- [News](./_data/news.yml) lists the newest entry first. Each entry uses its own type for display and filtering. The `media` list supports paths or objects with `src`, optional `caption` and optional `type`. The homepage uses `posts_on_home` in [the site configuration](./_config.yml).
+- [Pages](./pages/) contain page-specific text and settings. Shared page structure lives in [_layouts](./_layouts/) and [_includes](./_includes/). Edit [the navigation](./_data/navigation.yml) to update the menu.
 
-## Project Structure
+## Motion Study
 
-The site follows a **data-driven architecture**. Most content is managed in the `_data/` directory rather than individual markdown files.
+[The theme](./assets/motion/) contains the self-hosted typefaces and artwork, site.css for common styles and Home, research.css for the figures, pages.css for interior layouts and site.js for interactions. The earlier Petridish styles in _sass are no longer linked by the site.
 
-- **Global Settings**: [_config.yml](_config.yml) (Manage site title, primary colors, and social links)
-- **Content Engines**:
-    - [_data/news.yml](_data/news.yml): The main news timeline.
-    - [_data/research.yml](_data/research.yml): Research threads and homepage gallery media.
-    - [_data/team.yml](_data/team.yml): Active and alumni lab members.
-    - [_data/publications.yml](_data/publications.yml): Complete publication database.
-- **Assets**:
-    - [assets/theme/images/](assets/theme/images/): Categorized images for news, team, and research.
-    - [assets/theme/videos/](assets/theme/videos/): Source videos for the homepage gallery and lab space.
-- **Styling**: [_sass/_custom.scss](_sass/_custom.scss) (Controls the Elite mesh gradients and glassmorphism).
+The opening film still uses the original MP4 and respects the welcome_intro setting and reduced-motion preference. To review it again, visit [the replay URL](http://127.0.0.1:4000/?replay). The xArm 7 model uses UFACTORY geometry and kinematics. Its [license](./assets/motion/art/UFACTORY-LICENSE.txt) accompanies the render. The 3D pose, point cloud and projected coordinate frames are illustrative.
 
-## Adding & Managing Content
+The homepage and Research share [one media template](./_includes/plate.html). Each of the 11 projects has a looping animation. The homepage selects its first slide using `gallery_lead` in [home.md](./pages/home.md). For a custom animated study, set `type: study`, supply `alt` and the MP4 path in `src`, and place the matching JPG poster beside it. The studies illustrate learning from tracking error, vector recovery from directional derivatives, mesh reconstruction, full-body motion, coordinated viewpoint selection and manipulation, convergence of optimization paths, object pose, manipulation steps, instrument geometry, visual attention, and the xArm kinematic chain. They depict concepts and contain no experimental results. Select a study to enlarge it and use native playback controls. When the media has an `original` source path, the viewer also offers the original figure, including the published diagram and timings for mesh generation. With reduced motion enabled, studies show a still until selected and expandable sections switch instantly.
 
-### News Feed
-News is managed in [_data/news.yml](_data/news.yml).
-- **Format**: Add a new YAML entry at the top of the file.
-- **Fields**: Include `title`, `date` (YYYY-MM-DD), `type` (e.g., paper, award), and `content`.
-- **Automatic Styling**: The site automatically assigns icons based on the `type` or keywords in the `title`.
+The learning animation shows a simulated xArm making incremental corrections. The vector recovery study combines two directional measurements of a smooth function on its tangent plane. Both keep the lab’s original GIFs under **Original figure**. The motion generation study uses [Fourier’s GR-1 T1 description and hand geometry](https://github.com/FFTAI/Wiki-GRx-Models/tree/aacfbfd4ed78e2b5d6f6f080cc02e2535e4c8fee/GRX/GR1/gr1t1) with a custom trajectory, materials and camera work. See [Fourier's license](./assets/motion/art/FOURIER-GR1-LICENSE.txt).
 
-### Research Threads
-Research is managed in [_data/research.yml](_data/research.yml).
-- **Gallery Integration**: Entries with `gallery: true` and a valid `media_path` (image or video) will automatically appear in the homepage's auto-playing hero gallery.
-- **Publication Linking**: Add exact paper titles to the `selected_publications` list within a thread to display them as "Selected Publications" on the research page.
-- **Media Paths**: 
-    - Images: `assets/theme/images/research/filename.jpg`
-    - Videos: `assets/theme/videos/filename.mp4`
+## Robot models
 
-### Lab Members
-Members are managed in [_data/team.yml](_data/team.yml).
-- **Ordering**: No need to manually sort; the site automatically sorts members by last name (alphabetically) within their respective roles (PI, PhD, etc.).
-- **Headshots**: Place images in `assets/theme/images/team/` and name them `firstname_lastname.jpg`.
-- **Threads**: Link members to research threads by adding exact thread titles to their `threads` list.
+[The Robots page](./_layouts/robots.html) loads a selected GLB in [robots.js](./assets/motion/robots.js) and falls back to its Blender portrait without WebGL 2. Drag horizontally or use the arrow keys on the focused turntable. Each model has a loop of joint motions. Drag to hold the pose while rotating the platform. Pause motion stops both the turntable and the joints. Playback stops offscreen and starts paused for visitors who prefer reduced motion.
 
-### Publications
-Publications are managed in [_data/publications.yml](_data/publications.yml).
-- **Mapping**: Ensure the `title` field is accurate, as this is used to link papers to research threads and individual member profiles.
-- **Filtering**: The publications page includes a live dashboard for filtering by research thread, year, and type.
+Show dimensions overlays centimetre rulers in the current turntable view. They measure the assembled model in its current pose, including mounted arms, hands and grippers. The measurements use the robot’s own axes so that rotating the platform does not affect them. Each configuration is framed individually. Poses, finishes, camera mounts and mounting adapters are illustrative. The GR-1 is part of the research illustrations only.
 
-## Design Aesthetics
+Geometry and kinematics come from [UFACTORY](https://github.com/xArm-Developer/xarm_ros/tree/64ee0e91d4f2cc38b69c6650f0328d7fc7e494af/xarm_description), [Unitree](https://github.com/unitreerobotics/unitree_ros/tree/247d4bb35c692b82bd83e39a9ef710d6747c9c53/robots) and [Unitree’s D1 model](https://github.com/unitreerobotics/unitree_ros/issues/116). The wheeled R1-A7-D uses [Unitree’s left and right Dex3-1 hands](https://github.com/unitreerobotics/unitree_ros/tree/247d4bb35c692b82bd83e39a9ef710d6747c9c53/robots/dexterous_hand_description/dex3_1) with the R1 RGB camera housings positioned at the wrists. The browser module bundles Three.js r180 and MeshoptDecoder locally. The repository includes notices for [UFACTORY](./assets/motion/art/UFACTORY-LICENSE.txt), [Unitree](./assets/motion/art/UNITREE-LICENSE.txt), [Three.js](./assets/motion/art/THREE-LICENSE.txt) and [meshoptimizer](./assets/motion/art/MESHOPT-LICENSE.txt).
 
-The site uses a custom **Elite Apollo Design System** featuring:
-- **Mesh Gradients**: Dynamic, animated backgrounds in page headers.
-- **Glassmorphism**: Translucent "frosted glass" cards for titles and content overlays.
-- **Color Sync**: Global colors are controlled via the `colors:` block in [_config.yml](_config.yml). Use the `apollo-primary` variables in SCSS for consistency.
+## Photography
+
+The small files in art/people and art/previews are display copies. When replacing a source photo under assets/theme/images, also update or remove the corresponding smaller file. If a smaller version is absent the full image is used automatically.

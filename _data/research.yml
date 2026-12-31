@@ -11,7 +11,9 @@
 #
 # MEDIA (Optional):
 # You can attach images or videos. Multiple items create an auto-gallery.
-#   - type: "image" or "video"
+#   - type: "image", "video", or "study"
+#   - A study pairs a silent .mp4 loop with a same-name .jpg poster and alt text.
+#     Optional original: path to a source figure available from the enlarged view.
 #   - src: Path (e.g., /assets/theme/images/research/img.png) or URL.
 #
 #   FOR GALLERIES (Mix and Match):
@@ -49,8 +51,10 @@
     - "Dynamic Rank Adjustment in Diffusion Policies for Efficient and Flexible Training"
     - "An Analysis of Streaming Deep Reinforcement Learning for Adaptive Continual Learning in Robotics"
   media:
-    - type: "image"
-      src: "/assets/theme/images/research/streamteaser.gif"
+    - type: "study"
+      src: "/assets/motion/art/research/learning.mp4"
+      original: "/assets/theme/images/research/streamteaser.gif"
+      alt: "An xArm learns to trace a circle from incoming observations. The overhead trace and tracking error show the tool path converging on the target."
 
 
 - title: "Automatic Mesh Generation for Robotics"
@@ -65,8 +69,10 @@
     - "Subsecond 3D Mesh Generation for Robot Manipulation"
     - "Mesh RAG: Retrieval Augmentation for Autoregressive Mesh Generation"
   media:
-    - type: "image"
-      src: "/assets/theme/images/research/fastmesh.png"
+    - type: "study"
+      src: "/assets/motion/art/research/surface.mp4"
+      original: "/assets/theme/images/research/fastmesh.png"
+      alt: "A scan reveals a point cloud and a triangular mesh of a duck. The mesh then aligns with the points."
 
 
 - title: "Computational Differentiation and Vector Recovery"
@@ -83,12 +89,18 @@
     - "Coherence-based Approximate Derivatives via Web of Affine Spaces Optimization"
     - "ad-trait: A Fast and Flexible Automatic Differentiation Library in Rust"
   media:
-    - type: "image"
-      src: "/assets/theme/images/research/climb.gif"
+    - type: "study"
+      src: "/assets/motion/art/research/derivatives.mp4"
+      original: "/assets/theme/images/research/climb.gif"
+      alt: "Two directional measurements combine to recover the gradient as a point travels over a curved surface."
 
 
 - title: "Efficient Optimizers for Neural Networks"
   icon: "fa-solid fa-hexagon-nodes-bolt"
+  media:
+    - type: "study"
+      src: "/assets/motion/art/research/flow.mp4"
+      alt: "Blue search paths curve toward a common solution. Gold markers trace progressively smaller steps as the paths converge."
   content: |
     We explore new approaches to optimization for neural networks that prioritize efficiency, stability, and scalability, particularly in regimes where standard gradient-based methods are limited by memory, compute, or noise. While modern optimizers rely heavily on backpropagation and first-order updates, many emerging applications—such as edge deployment, large-scale models, and black-box settings—require more flexible and lightweight alternatives.
 
@@ -101,6 +113,10 @@
 
 - title: "Spatial Computing for Embodied Intelligence"
   icon: "fa-solid fa-arrows-to-circle"
+  media:
+    - type: "study"
+      src: "/assets/motion/art/research/space.mp4"
+      alt: "The coordinate frame of a duck translates and rotates with its pose."
   content: |
     We investigate **spatial computing** as a foundational paradigm for improving the efficiency, robustness, and generalization of embodied intelligent systems. Rather than treating space as an implicit structure that neural networks must rediscover from data, this strategy explicitly encodes geometry using mathematical frameworks such as Lie groups, Lie algebras, and geometric algebra.
 
@@ -122,6 +138,10 @@
 
 - title: "LLMs and VLMs for Robot Planning"
   icon: "fa-regular fa-comment-dots"
+  media:
+    - type: "study"
+      src: "/assets/motion/art/research/plan.mp4"
+      alt: "A gripper executes the individual steps of stacking an amber block on a blue block."
   content: |
     We study how **large language models (LLMs) and vision-language models (VLMs)** can make robot planning more flexible, interpretable, and adaptable in open-ended environments. Rather than treating these models as end-to-end controllers, our work explores how they can serve as high-level reasoning engines that translate human intent into structured plans the robot can execute reliably.
 
@@ -136,6 +156,10 @@
 
 - title: "AI for Robotic Surgery"
   icon: "fa-solid fa-laptop-medical"
+  media:
+    - type: "study"
+      src: "/assets/motion/art/research/geometry.mp4"
+      alt: "An arc tracks the projected angle between an instrument and a vessel on a schematic surface."
   content: |
     We explore how **artificial intelligence can enhance robotic surgery** by extracting actionable insights from intraoperative data and enabling more precise, data-driven decision-making. With the rapid growth of minimally invasive and robotic-assisted procedures, surgical video has become a rich but underutilized source of information about technique, performance, and outcomes. Our work focuses on transforming these raw data streams into **quantitative, interpretable metrics** that can support both surgeons and learning systems.
 
@@ -149,6 +173,10 @@
 
 - title: "Fast and Robust Robot Foundation Models"
   icon: "fas fa-brain"
+  media:
+    - type: "study"
+      src: "/assets/motion/art/research/attention.mp4"
+      alt: "A sharp region of focus moves through a blurred workspace and settles on the duck."
   content: |
     We study how to make robot foundation models faster and more reliable in deployment. Our work explores efficient policy architectures, task-relevant visual grounding, and robustness to changes in the environment. We also investigate when compact policies can achieve comparable performance with substantially less computation.
 
@@ -160,8 +188,10 @@
 - title: "Motion Generation Algorithms"
   icon: "fas fa-route"
   media:
-    - type: "image"
-      src: "/assets/theme/images/research/relaxed_ik_hubo_3.png"
+    - type: "study"
+      src: "/assets/motion/art/research/gr1.mp4"
+      original: "/assets/theme/images/research/relaxed_ik_hubo_3.png"
+      alt: "A Fourier GR-1 traces a figure eight with its right index finger. A close-up follows the hand alongside the full-body motion."
   content: |
     A core focus of our research in the APOLLO Lab is enabling robots to operate effectively in the fast-changing, complex environments of the real world. Central to this effort is the development of **real-time, high-speed optimization and planning algorithms** that allow robots to make decisions and adjust their actions on the fly.
 
@@ -176,8 +206,10 @@
 - title: "Combining Visual + Manipulation Learning"
   icon: "fas fa-eye"
   media:
-    - type: "image"
-      src: "/assets/theme/images/research/viewpointselection.png"
+    - type: "study"
+      src: "/assets/motion/art/research/duet.mp4"
+      original: "/assets/theme/images/research/viewpointselection.png"
+      alt: "A camera on one xArm follows an amber block while a second xArm lifts and places it."
   content: |
     One of our central goals is to develop adaptive robotic systems that tightly couple manipulation and perception. In particular, we design robots that learn how to act and where to look at the same time, mirroring how humans coordinate movement with visual attention.
 
@@ -191,9 +223,10 @@
 
 - title: "Software Tools for Robotics Research"
   icon: "fa-solid fa-code"
-  # media:
-    # - type: "image"
-      # src: "/assets/theme/images/research/viewpointselection.png"
+  media:
+    - type: "study"
+      src: "/assets/motion/art/research/tools.mp4"
+      alt: "The links of a UFACTORY xArm 7 separate at the joints and reassemble into a kinematic chain."
   content: |
     We develop **software tools that streamline and standardize robotics research workflows**, with a focus on reducing redundancy, improving interoperability, and accelerating development across simulation, planning, and visualization. Many robotics pipelines today rely on fragmented tooling, where core information, such as kinematics, geometry, and collision structure, is repeatedly recomputed across different systems. Our work aims to replace this pattern with **shared, extensible representations and practical tooling**.
 

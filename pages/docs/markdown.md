@@ -171,8 +171,7 @@ HTML table with Bootstrap classes:
 
 <table class="table table-dark table-striped">
   <thead>
-    <th>Header 1</th>
-    <th>Header 2</th>
+    <tr><th>Header 1</th><th>Header 2</th></tr>
   </thead>
   <tbody>
     <tr><td>Row 1 col 1</td><td>Row 1 col 2</td></tr>

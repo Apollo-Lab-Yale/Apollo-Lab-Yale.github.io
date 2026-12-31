@@ -1,0 +1,65 @@
+<figure class="machine">
+        <div class="optics">
+          <svg class="construction" viewBox="0 0 1000 1000" aria-hidden="true" fill="none" stroke="currentColor">
+            <g stroke-width="1.25">
+              <path d="M42 786 976 924M35 858 903 987M106 736 990 867M185 685 980 803M21 956 473 646M280 966 886 550" opacity=".42"/>
+              <g transform="translate(751.24 891.04)">
+                <ellipse rx="165" ry="52"/>
+                <ellipse rx="207" ry="66" stroke-dasharray="4 8"/>
+                <path d="M0 36V-796" stroke-dasharray="4 8"/>
+              </g>
+              <g transform="translate(228.6 813.62)" stroke-dasharray="6 7">
+                <ellipse rx="148" ry="47"/>
+                <path d="M0 48V-736"/>
+              </g>
+              <path d="M54 285H968M182 104H838" stroke-dasharray="4 8"/>
+              <path d="M957 462A432 432 0 0 0 144 275"/>
+              <path d="M920 434A392 392 0 0 0 191 270" stroke-dasharray="5 8"/>
+            </g>
+            <g stroke-width="1.8">
+              <path d="M217 285h24m-12 -12v24 M739 285h24m-12 -12v24M739 104h24m-12 -12v24 M217 104h24m-12 -12v24"/>
+              <path d="M228.6 813.62 C302 643 447 795 521 623 S668 411 780 518" stroke-dasharray="7 8"/>
+              <circle cx="521" cy="623" r="5" fill="currentColor"/>
+            </g>
+          </svg>
+          <button class="specimen" aria-pressed="false" type="button" aria-label="Show the xArm 7 point cloud and coordinate frames. X is red, Y is green, Z is blue." data-cloud="{{ '/assets/motion/art/xarm7.bin' | relative_url }}">
+            <img class="arm" src="{{ '/assets/motion/art/xarm7-navy.png' | relative_url }}" alt="A UFACTORY xArm 7 reaching for a small orange duck" width="2000" height="2000" fetchpriority="high">
+            <canvas class="dots" aria-hidden="true" width="2000" height="2000"></canvas>
+            <svg class="transforms" viewBox="0 0 1000 1000" aria-hidden="true">
+              <g data-frame="link_base" data-station="0.75124" transform="translate(751.24 891.04)">
+                <path class="axis-x" transform="rotate(8.422)" d="M0 -3.7 H86.12 V-10 L104.12 0 l-18 10 V3.7 H0Z"/>
+                <text class="axis-x" x="119.8" y="17.7">x</text>
+                <path class="axis-y" transform="rotate(-34.462)" d="M0 -3.7 H40.04 V-10 L58.04 0 l-18 10 V3.7 H0Z"/>
+                <text class="axis-y" x="61.9" y="-42.5">y</text>
+                <path class="axis-z" transform="rotate(-90.0)" d="M0 -3.7 H89.64 V-10 L107.64 0 l-18 10 V3.7 H0Z"/>
+                <text class="axis-z" x="0.0" y="-124.6">z</text>
+                <circle r="6.5"/>
+              </g>
+              <g data-frame="link2" data-station="0.75124" transform="translate(751.24 571.72)">
+                <path class="axis-x" transform="rotate(-170.403)" d="M0 -3.7 H86.43 V-10 L104.43 0 l-18 10 V3.7 H0Z"/>
+                <path class="axis-y" transform="rotate(91.1)" d="M0 -3.7 H89.33 V-10 L107.33 0 l-18 10 V3.7 H0Z"/>
+                <path class="axis-z" transform="rotate(145.532)" d="M0 -3.7 H40.03 V-10 L58.03 0 l-18 10 V3.7 H0Z"/>
+                <circle r="6.5"/>
+              </g>
+              <g data-frame="link3" data-station="0.75795" transform="translate(757.95 222.37)">
+                <path class="axis-x" transform="rotate(-170.404)" d="M0 -3.7 H86.44 V-10 L104.44 0 l-18 10 V3.7 H0Z"/>
+                <path class="axis-y" transform="rotate(145.532)" d="M0 -3.7 H40.03 V-10 L58.03 0 l-18 10 V3.7 H0Z"/>
+                <path class="axis-z" transform="rotate(-88.9)" d="M0 -3.7 H89.33 V-10 L107.33 0 l-18 10 V3.7 H0Z"/>
+                <circle r="6.5"/>
+              </g>
+              <g data-frame="link5" data-station="0.31557999999999997" transform="translate(315.58 285.01)">
+                <path class="axis-x" transform="rotate(-117.655)" d="M0 -3.7 H95.28 V-10 L113.28 0 l-18 10 V3.7 H0Z"/>
+                <path class="axis-y" transform="rotate(-34.468)" d="M0 -3.7 H40.03 V-10 L58.03 0 l-18 10 V3.7 H0Z"/>
+                <path class="axis-z" transform="rotate(154.717)" d="M0 -3.7 H79.94 V-10 L97.94 0 l-18 10 V3.7 H0Z"/>
+                <circle r="6.5"/>
+              </g>
+              <g data-frame="link_tcp" data-station="0.2286" transform="translate(228.6 593.84)">
+                <path class="axis-x" transform="rotate(-34.468)" d="M0 -3.7 H40.03 V-10 L58.03 0 l-18 10 V3.7 H0Z"/>
+                <path class="axis-y" transform="rotate(8.422)" d="M0 -3.7 H86.12 V-10 L104.12 0 l-18 10 V3.7 H0Z"/>
+                <path class="axis-z" transform="rotate(90.0)" d="M0 -3.7 H89.63 V-10 L107.63 0 l-18 10 V3.7 H0Z"/>
+                <circle r="6.5"/>
+              </g>
+            </svg>
+          </button>
+        </div>
+      </figure>

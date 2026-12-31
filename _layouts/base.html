@@ -1,36 +1,18 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="en" class="dark">
   {% include head.html %}
-
-  <body>
+  <body class="study navy {% if page.layout == 'home' %}xarm{% else %}inside{% endif %}">
     {% if site.welcome_intro %}
       {% if page.url == '/' %}
+        {% include film_colors.html %}
         {% include welcome_intro.html %}
       {% else %}
-        <script>
-          // Entering through an inner page counts as a visit; do not interrupt a later trip Home.
-          try { sessionStorage.setItem('apollo-welcome-seen', '1'); } catch (_) {}
-        </script>
+        <script>try { sessionStorage.setItem('apollo-welcome-seen', '1') } catch (_) {}</script>
       {% endif %}
     {% endif %}
+    <a class="skip" href="#main">Skip to content</a>
     {% include navbar.html %}
-
-    <main>
-      {% include header.html %}
-
-      <div class="container content">
-          
-        {{ content
-          | replace: '<table', '<div class="table-responsive"><table'
-          | replace: '</table>', '</table></div>'
-          | replace: '<table>', '<table class="table">'
-        }}
-
-      </div>
-    </main>
-
+    <main id="main" tabindex="-1">{{ content }}</main>
     {% include footer.html %}
-
   </body>
 </html>

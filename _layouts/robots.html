@@ -1,0 +1,44 @@
+---
+layout: base
+---
+{% assign models = site.data.robots %}
+{% assign first = models | first %}
+{% assign art = '/assets/motion/art/robots/' | relative_url %}
+<div class="width collection">
+  <header class="collection-title">
+    <h1>{{ page.title }}</h1>
+    {{ content }}
+  </header>
+  <div class="inventory" role="group" aria-label="Select a robot configuration">
+    <div class="eyeline"><span>Platform</span><span>Quantity</span></div>
+    {% for robot in models %}
+      <button type="button" data-model="{{ robot.id }}" data-title="{{ robot.name }}{% if robot.mount %} + {{ robot.mount.name }}{% endif %}"
+        aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="turntable">
+        <span class="platform">{{ robot.name }}</span>
+        <span class="number">{{ robot.quantity }}</span>
+        <span class="kind">{{ robot.kind }}{% if robot.mount %} with <span>{{ robot.mount.name }} arm</span>{% endif %}{% if robot.tooling %} with {{ robot.tooling }}{% endif %}</span>
+        {% if robot.mount %}<span class="mounted">+ {{ robot.mount.quantity }} arm{% if robot.mount.quantity > 1 %}s{% endif %}</span>{% endif %}
+      </button>
+    {% endfor %}
+  </div>
+  <figure class="showroom" id="turntable" data-path="{{ art }}" aria-labelledby="model-name">
+    <div class="stage">
+      <img class="portrait" src="{{ art }}{{ first.id }}.webp" width="900" height="900" alt="{{ first.name }}" draggable="false">
+      <svg class="size-guide" viewBox="0 0 520 520" aria-hidden="true"></svg>
+      <canvas tabindex="0" role="slider" aria-label="Viewing angle" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-describedby="turn-help" hidden></canvas>
+    </div>
+    <figcaption>
+      <div class="model-picker">
+        <button type="button" data-step="-1" aria-label="Previous robot">←</button>
+        <h2 id="model-name" aria-live="polite" aria-atomic="true">{{ first.name }}</h2>
+        <button type="button" data-step="1" aria-label="Next robot">→</button>
+      </div>
+      <div class="turn-controls" hidden>
+        <span id="turn-help">Drag to rotate</span>
+        <button type="button" class="turn-play">Pause motion</button>
+        <button type="button" class="dimensions" aria-pressed="false" aria-controls="measurements">Show dimensions</button>
+      </div>
+      <span id="measurements" hidden></span>
+    </figcaption>
+  </figure>
+</div>
